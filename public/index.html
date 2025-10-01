@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Serial Control + Webcam</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    .container {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: center;
+      align-items: center;   /* ← flex 아이템(여기서는 .grid와 .video-box)을 세로 중앙 정렬 */
+      gap: 40px;
+    }
+    .video-box {
+      border: 2px solid #333;
+      padding: 5px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 100px 100px 100px;
+      grid-template-rows: 60px 60px 60px;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+    button {
+      width: 100px;
+      height: 60px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center;">SerialPort Control + Webcam</h1>
+
+  <div class="container">
+    <!-- 왼쪽: Flask 웹캠 영상 -->
+    <div class="video-box">
+      <img src="http://localhost:5000/video" alt="Webcam Stream" width="320" height="240">
+    </div>
+
+    <!-- 오른쪽: 3x3 버튼 -->
+    <div class="grid">
+      <div></div>
+      <button id="btn-up">Up</button>
+      <div></div>
+
+      <button id="btn-left">Left</button>
+      <button id="btn-init">Init</button>
+      <button id="btn-right">Right</button>
+
+      <div></div>
+      <button id="btn-down">Down</button>
+      <div></div>
+    </div>
+  </div>
+
+  <script>
+    let intervalId = null;
+
+    function startCommand(endpoint) {
+      sendCommand(endpoint);
+      intervalId = setInterval(() => {
+        sendCommand(endpoint);
+      }, 200); // 200ms마다 반복
+    }
+
+    function stopCommand() {
+      clearInterval(intervalId);
+      intervalId = null;
+    }
+
+    function sendCommand(endpoint) {
+      fetch(endpoint)
+        .then(res => console.log("Sent:", endpoint))
+        .catch(err => console.error(err));
+    }
+
+    function setupButton(button, endpoint) {
+      button.addEventListener("pointerdown", () => startCommand(endpoint));
+      button.addEventListener("pointerup", stopCommand);
+      button.addEventListener("pointerleave", stopCommand);
+    }
+
+    window.onload = () => {
+      setupButton(document.getElementById("btn-up"), "/up");
+      setupButton(document.getElementById("btn-down"), "/down");
+      setupButton(document.getElementById("btn-left"), "/left");
+      setupButton(document.getElementById("btn-right"), "/right");
+      setupButton(document.getElementById("btn-init"), "/init");
+    };
+  </script>
+</body>
+</html>
