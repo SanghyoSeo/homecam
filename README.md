@@ -1,6 +1,7 @@
 # Smart HOME CAM
 
 <img width="1002" height="540" alt="home_cam" src="https://github.com/user-attachments/assets/dee7d1f3-4177-4155-aeed-158b8afbbb68" />
+<img width="966" height="542" alt="image" src="https://github.com/user-attachments/assets/fe8ff30b-870d-48e7-ac34-a7537a3cdb73" />
 
 
 ---
